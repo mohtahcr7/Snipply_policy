@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Snipply</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet">
+    <style>
+  :root {
+    --bg:        #0B0B18;
+    --bg2:       #12121F;
+    --bg3:       #1A1A2E;
+    --surface:   #1E1E35;
+    --surface2:  #252540;
+    --accent:    #6C63FF;
+    --accent2:   #00D4AA;
+    --accent3:   #FF6B9D;
+    --text1:     #F0F0FF;
+    --text2:     #9090B0;
+    --text3:     #5A5A7A;
+    --border:    rgba(108,99,255,0.15);
+    --border2:   rgba(108,99,255,0.08);
+    --glow:      rgba(108,99,255,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text1);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ─────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── ANIMATED GRID BACKGROUND ──────────────────── */
+  .grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(108,99,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,99,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
+  }
+
+  /* ── GLOW ORBS ─────────────────────────────────── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    animation: float 8s ease-in-out infinite;
+  }
+  .orb-1 { width: 500px; height: 500px; background: rgba(108,99,255,0.08); top: -200px; left: -100px; animation-delay: 0s; }
+  .orb-2 { width: 400px; height: 400px; background: rgba(0,212,170,0.06); top: 30%; right: -150px; animation-delay: -3s; }
+  .orb-3 { width: 300px; height: 300px; background: rgba(255,107,157,0.05); bottom: 20%; left: 20%; animation-delay: -6s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  /* ── LAYOUT ────────────────────────────────────── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── HEADER ────────────────────────────────────── */
+  header {
+    padding: 60px 0 48px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .logo-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--accent), #9B93FF);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: -1px;
+    flex-shrink: 0;
+    box-shadow: 0 0 30px rgba(108,99,255,0.4);
+  }
+
+  .logo-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text1);
+    letter-spacing: -0.3px;
+  }
+
+  .logo-name span {
+    color: var(--accent);
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px 5px 8px;
+    font-size: 12px;
+    color: var(--text2);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 24px;
+  }
+
+  .header-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent2);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: var(--text1);
+    margin-bottom: 20px;
+  }
+
+  h1 .accent { color: var(--accent); }
+
+  .header-desc {
+    font-size: 17px;
+    color: var(--text2);
+    max-width: 560px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border2);
+  }
+
+  .meta-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+
+  .meta-pill svg {
+    width: 14px;
+    height: 14px;
+    opacity: 0.6;
+  }
+
+  /* ── QUICK SUMMARY CARDS ───────────────────────── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 48px 0;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 20px;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--card-color, var(--accent)), transparent);
+  }
+
+  .summary-card:hover {
+    border-color: var(--border);
+    transform: translateY(-2px);
+  }
+
+  .summary-card .icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .summary-card .label {
+    font-size: 13px;
+    color: var(--text2);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 4px;
+  }
+
+  .summary-card .value {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text1);
+  }
+
+  /* ── SECTION ───────────────────────────────────── */
+  .section {
+    margin-bottom: 16px;
+    animation: fadeUp 0.6s ease both;
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--bg2);
+    transition: border-color 0.3s;
+  }
+
+  .section:hover { border-color: var(--border); }
+
+  .section-header {
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .section-header:hover { background: rgba(108,99,255,0.04); }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(108,99,255,0.12);
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+
+  .section-title-wrap { flex: 1; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text1);
+    letter-spacing: -0.3px;
+    margin-bottom: 4px;
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--text3);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .chevron {
+    width: 20px;
+    height: 20px;
+    color: var(--text3);
+    transition: transform 0.3s;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .section.open .chevron { transform: rotate(180deg); }
+
+  .section-body {
+    padding: 0 28px 28px 68px;
+    display: none;
+  }
+
+  .section.open .section-body { display: block; }
+
+  /* ── BODY TEXT ELEMENTS ────────────────────────── */
+  .section-body p {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .section-body p:last-child { margin-bottom: 0; }
+
+  .highlight-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--text2);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text2);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .check-list li::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    background: rgba(0,212,170,0.12);
+    border: 1px solid rgba(0,212,170,0.3);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%2300D4AA' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-size: 10px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .x-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .x-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text2);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .x-list li::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    background: rgba(255,107,157,0.08);
+    border: 1px solid rgba(255,107,157,0.25);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 3l6 6M9 3l-6 6' stroke='%23FF6B9D' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: 8px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  .code-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    color: var(--accent2);
+  }
+
+  .text-emphasis {
+    color: var(--text1);
+    font-weight: 500;
+  }
+
+  /* ── CONTACT CARD ──────────────────────────────── */
+  .contact-card {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--bg3) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(108,99,255,0.15);
+  }
+
+  .contact-avatar {
+    width: 46px;
+    height: 46px;
+    background: rgba(108,99,255,0.15);
+    border: 1px solid rgba(108,99,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .contact-info .name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text1);
+  }
+
+  .contact-info .email {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+
+  .contact-arrow {
+    margin-left: auto;
+    color: var(--text3);
+    transition: transform 0.3s, color 0.3s;
+  }
+
+  .contact-card:hover .contact-arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+
+  /* ── FOOTER ────────────────────────────────────── */
+  footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .footer-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text2);
+  }
+
+  .footer-brand span { color: var(--accent); }
+
+  .footer-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  /* ── TOC SIDEBAR (desktop) ─────────────────────── */
+  @media (min-width: 1100px) {
+    .page-layout {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 48px;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .wrapper { max-width: 100%; padding: 0; }
+    .toc { display: block; }
+  }
+
+  .toc {
+    display: none;
+    position: sticky;
+    top: 40px;
+    align-self: start;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    height: fit-content;
+  }
+
+  .toc-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .toc a {
+    display: block;
+    font-size: 13px;
+    color: var(--text2);
+    text-decoration: none;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border2);
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+
+  .toc a:last-child { border-bottom: none; }
+  .toc a:hover { color: var(--accent); }
+
+  /* ── ANIMATIONS ────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MOBILE ────────────────────────────────────── */
+  @media (max-width: 600px) {
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+    .section-body { padding-left: 28px; }
+    .section-header { padding: 20px; }
+  }
+
+  /* ── SCROLL BAR ────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* ── OPEN ALL BUTTON ───────────────────────────── */
+  .toggle-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s;
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 24px;
+  }
+
+  .toggle-all-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .summary-card.card-accent2 { --card-color: #00D4AA; }
+  .summary-card.card-accent { --card-color: #6C63FF; }
+  .summary-card.card-accent3 { --card-color: #FF6B9D; }
+  .summary-card.card-warning { --card-color: #FFB347; }
+
+  .section.delay-1 { animation-delay: 0.1s; }
+  .section.delay-2 { animation-delay: 0.15s; }
+  .section.delay-3 { animation-delay: 0.2s; }
+  .section.delay-4 { animation-delay: 0.25s; }
+  .section.delay-5 { animation-delay: 0.3s; }
+  .section.delay-6 { animation-delay: 0.35s; }
+  .section.delay-7 { animation-delay: 0.4s; }
+  .section.delay-8 { animation-delay: 0.45s; }
+  .section.delay-9 { animation-delay: 0.5s; }
+  .section.delay-10 { animation-delay: 0.55s; }
+  
+  .s1 { animation-delay: 0.1s; }
+  .s2 { animation-delay: 0.15s; }
+  .s3 { animation-delay: 0.2s; }
+  .s4 { animation-delay: 0.25s; }
+  .s5 { animation-delay: 0.3s; }
+  .s6 { animation-delay: 0.35s; }
+  .s7 { animation-delay: 0.4s; }
+  .s8 { animation-delay: 0.45s; }
+  .s9 { animation-delay: 0.5s; }
+  .s10 { animation-delay: 0.55s; }
+
+  .contact-footer-note {
+    margin-top: 16px;
+    font-size: 13px;
+  }
+</style>
+  </head>
+  <body>
+
+    <div class="grid-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="wrapper">
+
+      <!-- ── HEADER ───────────────────────────────────── -->
+      <header>
+        <div class="logo-row">
+          <div class="logo-icon">&lt;/&gt;</div>
+          <div class="logo-name">Snipp<span>ly</span></div>
+        </div>
+
+        <div class="header-badge">privacy-policy.md — last updated 2026</div>
+
+        <h1>We respect<br>your <span class="accent">privacy.</span></h1>
+
+        <p class="header-desc">
+          Snipply is built on a simple principle: your code is yours. We collect
+          nothing, track nothing, and share nothing. Everything stays on your
+          device.
+        </p>
+
+        <div class="meta-row">
+          <div class="meta-pill">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="2"><path stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+            Effective Date: January 1, 2026
+          </div>
+          <div class="meta-pill">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="2"><path stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+            Platform: Android
+          </div>
+          <div class="meta-pill">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="2"><path stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+            Fully Offline App
+          </div>
+        </div>
+      </header>
+
+      <!-- ── SUMMARY CARDS ─────────────────────────────── -->
+      <div class="summary-grid">
+        <div class="summary-card card-accent2">
+          <span class="icon">🔒</span>
+          <div class="label">data collected</div>
+          <div class="value">Zero</div>
+        </div>
+        <div class="summary-card card-accent">
+          <span class="icon">🌐</span>
+          <div class="label">internet usage</div>
+          <div class="value">None</div>
+        </div>
+        <div class="summary-card card-accent3">
+          <span class="icon">📡</span>
+          <div class="label">third parties</div>
+          <div class="value">None</div>
+        </div>
+        <div class="summary-card card-warning">
+          <span class="icon">📍</span>
+          <div class="label">permissions</div>
+          <div class="value">Vibrate only</div>
+        </div>
+      </div>
+
+      <!-- ── TOGGLE ALL ─────────────────────────────────── -->
+      <button class="toggle-all-btn" type="button" onclick="toggleAll()">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+            stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        Expand all sections
+      </button>
+
+      <!-- ── SECTION 1 ──────────────────────────────────── -->
+      <div class="section s1" id="s1">
+        <div class="section-header" onclick="toggle('s1')">
+          <span class="section-num">01</span>
+          <div class="section-title-wrap">
+            <div class="section-title">Introduction</div>
+            <div class="section-subtitle">who we are and what this document
+              covers</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+        <div class="section-body">
+          <p>
+            This Privacy Policy applies to the <strong
+              class="text-emphasis">Snipply</strong> mobile
+            application (the "App"), developed and published by an individual
+            developer. Snipply is a personal code snippet manager designed for
+            developers on Android.
+          </p>
+          <p>
+            This document explains what information we handle, how we handle it,
+            and what rights you have. We encourage you to read it in full — it
+            is brief, because our privacy practices are straightforward.
+          </p>
+          <div class="highlight-box">
+            "Snipply was designed from the ground up to work entirely offline. No server, no account, no tracking — just a private tool that respects your code and your privacy."
+          </div>
+          <p>
+            If you have any questions about this policy, you may contact us at
+            the email address provided in the Contact section below.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── SECTION 2 ──────────────────────────────────── -->
+      <div class="section s2" id="s2">
+        <div class="section-header" onclick="toggle('s2')">
+          <span class="section-num">02</span>
+          <div class="section-title-wrap">
+            <div class="section-title">Information We Collect</div>
+            <div class="section-subtitle">spoiler: nothing at all</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+        <div class="section-body">
+          <p>
+            Snipply does <strong class="text-emphasis">not
+              collect, record, transmit, or process any personal
+              information</strong> whatsoever — from you, your device, or your
+            usage of the App.
+          </p>
+          <p>We do not collect:</p>
+          <ul class="x-list">
+            <li>Names, email addresses, usernames, or any account
+              information</li>
+            <li>Device identifiers, advertising IDs, or hardware serial
+              numbers</li>
+            <li>IP addresses or network information of any kind</li>
+            <li>Location data — precise or approximate</li>
+            <li>Behavioral data, usage analytics, or event tracking</li>
+            <li>Crash reports or diagnostic logs</li>
+            <li>The content of your code snippets, titles, tags, or folders</li>
+            <li>Any data from your clipboard, camera, microphone, or
+              contacts</li>
+          </ul>
+          <p>
+            The App functions entirely without an internet connection. No
+            outbound network requests are made at any point during normal
+            operation.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── SECTION 3 ──────────────────────────────────── -->
+      <div class="section s3" id="s3">
+        <div class="section-header" onclick="toggle('s3')">
+          <span class="section-num">03</span>
+          <div class="section-title-wrap">
+            <div class="section-title">How Your Data Is Stored</div>
+            <div class="section-subtitle">local, encrypted by android, under
+              your control</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+        <div class="section-body">
+          <p>
+            All data you create within Snipply — including snippets, folders,
+            tags, and settings — is stored exclusively in a local database on
+            your device using <span class="code-tag">Hive</span>, a lightweight
+            offline key-value store.
+          </p>
+          <ul class="check-list">
+            <li>Your data never leaves your device through the App</li>
+            <li>All app data is stored in Android's private app storage sandbox,
+              inaccessible to other apps</li>
+            <li>Data is protected by Android's built-in filesystem encryption on
+              supported devices</li>
+            <li>No cloud sync, no remote backup, no external storage is
+              involved</li>
+            <li>Deleting the App from your device permanently deletes all
+              associated data</li>
+          </ul>
+          <p>
+            You retain full ownership and control of your data at all times. We
+            have no mechanism to access, retrieve, or delete your data — because
+            we never receive it.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── SECTION 4 ──────────────────────────────────── -->
+      <div class="section s4" id="s4">
+        <div class="section-header" onclick="toggle('s4')">
+          <span class="section-num">04</span>
+          <div class="section-title-wrap">
+            <div class="section-title">App Permissions</div>
+            <div class="section-subtitle">what we ask for and why</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+        <div class="section-body">
+          <p>
+            Snipply requests the absolute minimum permissions necessary to
+            function. Below is the complete list of Android permissions declared
+            in the App manifest:
+          </p>
+          <div class="highlight-box">
+            <span class="code-tag">android.permission.VIBRATE</span> — used
+            solely to provide haptic feedback on certain UI interactions (e.g.,
+            confirming a deletion). No data is accessed or transmitted.
+          </div>
+          <p>The following permissions are <strong
+              class="text-emphasis">not</strong> requested
+            or used:</p>
+          <ul class="x-list">
+            <li>INTERNET — the App makes no network requests</li>
+            <li>ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION — no location data
+              is used</li>
+            <li>READ_CONTACTS / WRITE_CONTACTS — no contact access</li>
+            <li>CAMERA — no camera access</li>
+            <li>RECORD_AUDIO — no microphone access</li>
+            <li>READ_EXTERNAL_STORAGE / WRITE_EXTERNAL_STORAGE — no file system
+              access outside app sandbox</li>
+            <li>READ_MEDIA_IMAGES / READ_MEDIA_VIDEO — no media access</li>
+            <li>SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM — no alarms or
+              notifications</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ── SECTION 5 ──────────────────────────────────── -->
+      <div class="section s5" id="s5">
+        <div class="section-header" onclick="toggle('s5')">
+          <span class="section-num">05</span>
+          <div class="section-title-wrap">
+            <div class="section-title">Third-Party Services</div>
+            <div class="section-subtitle">we use none</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+        <div class="section-body">
+          <p>
+            Snipply does not integrate any third-party SDKs, services, or
+            libraries that collect user data or communicate with external
+            servers.
+          </p>
+          <p>The App contains no:</p>
+          <ul class="x-list">
+            <li>Analytics platforms (e.g., Firebase Analytics, Mixpanel,
+              Amplitude)</li>
+            <li>Advertising networks or ad SDKs (e.g., AdMob, Meta Audience
+              Network)</li>
+            <li>Crash reporting services (e.g., Crashlytics, Sentry)</li>
+            <li>Social login SDKs (e.g., Google Sign-In, Facebook Login)</li>
+            <li>Remote configuration or A/B testing services</li>
+            <li>Cloud storage or sync services</li>
+            <li>Payment processors</li>
+          </ul>
+          <p>
+            All open-source libraries used in the App (Flutter framework, Hive,
+            flutter_highlight, Provider, etc.) operate entirely locally and do
+            not transmit data externally.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── SECTION 6 ──────────────────────────────────── -->
+      <div class="section s6" id="s6">
+        <div class="section-header" onclick="toggle('s6')">
+          <span class="section-num">06</span>
+          <div class="section-title-wrap">
+            <div class="section-title">Children's Privacy</div>
+            <div class="section-subtitle">safe for all ages</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+        <div class="section-body">
+          <p>
+            Snipply does not knowingly collect any personal information from
+            users of any age, including children under the age of 13 (or the
+            applicable age of digital consent in your jurisdiction).
+          </p>
+          <p>
+            Since the App collects no data whatsoever, it complies with the
+            Children's Online Privacy Protection Act (COPPA) and equivalent
+            international regulations by design.
+          </p>
+          <p>
+            If you believe a minor has provided personal information through the
+            App in any way, please contact us immediately — although we
+            emphasize that no such mechanism exists within the App.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── SECTION 7 ──────────────────────────────────── -->
+      <div class="section s7" id="s7">
+        <div class="section-header" onclick="toggle('s7')">
+          <span class="section-num">07</span>
+          <div class="section-title-wrap">
+            <div class="section-title">Your Rights</div>
+            <div class="section-subtitle">gdpr, ccpa, and your full
+              control</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+        <div class="section-body">
+          <p>
+            Since Snipply does not collect or process any personal data,
+            conventional data rights (such as rights of access, erasure, or
+            portability under GDPR or CCPA) are satisfied by default — there is
+            no data held by us to act upon.
+          </p>
+          <p>However, you have full practical control over your data:</p>
+          <ul class="check-list">
+            <li><strong class="text-emphasis">Right to
+                access:</strong> All your data is stored on your device and
+              visible within the App at all times</li>
+            <li><strong class="text-emphasis">Right to
+                deletion:</strong> You can delete individual snippets, folders,
+              or all data via the in-app settings. Uninstalling the App removes
+              all data permanently.</li>
+            <li><strong class="text-emphasis">Right to
+                portability:</strong> Your data is stored locally and you may
+              back it up using Android's native backup tools</li>
+            <li><strong class="text-emphasis">Right to
+                withdraw consent:</strong> Since no data processing consent is
+              required, you may simply stop using the App at any time</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ── SECTION 8 ──────────────────────────────────── -->
+      <div class="section s8" id="s8">
+        <div class="section-header" onclick="toggle('s8')">
+          <span class="section-num">08</span>
+          <div class="section-title-wrap">
+            <div class="section-title">Data Security</div>
+            <div class="section-subtitle">protected by design</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+        <div class="section-body">
+          <p>
+            The most secure data is data that is never transmitted. Because
+            Snipply operates fully offline, there is no risk of data breaches,
+            server-side vulnerabilities, or unauthorized remote access.
+          </p>
+          <ul class="check-list">
+            <li>Data is stored in Android's private app sandbox, isolated from
+              all other applications</li>
+            <li>Devices with screen lock enabled benefit from Android's
+              full-disk or file-based encryption</li>
+            <li>No credentials, tokens, or authentication information is stored
+              or transmitted</li>
+            <li>The App is built with release-mode code obfuscation and resource
+              shrinking enabled via ProGuard</li>
+          </ul>
+          <p>
+            Physical access to an unlocked device by an unauthorized party is
+            the primary security risk — the same risk that applies to all
+            local-storage applications. We recommend enabling a secure screen
+            lock on your device.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── SECTION 9 ──────────────────────────────────── -->
+      <div class="section s9" id="s9">
+        <div class="section-header" onclick="toggle('s9')">
+          <span class="section-num">09</span>
+          <div class="section-title-wrap">
+            <div class="section-title">Changes to This Policy</div>
+            <div class="section-subtitle">how we'll notify you</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+        <div class="section-body">
+          <p>
+            We may update this Privacy Policy from time to time to reflect
+            changes in the App, applicable laws, or our practices. When we make
+            material changes, we will update the "Effective Date" at the top of
+            this page.
+          </p>
+          <p>
+            The most current version of this Privacy Policy is always available
+            at this URL and within the App under <span class="code-tag">Settings
+              → Privacy Policy</span>. Continued use of the App after any
+            updates constitutes acceptance of the revised policy.
+          </p>
+          <p>
+            Given the nature of the App — fully offline with no data collection
+            — changes to this policy are expected to be infrequent and minor.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── SECTION 10 ─────────────────────────────────── -->
+      <div class="section s10" id="s10">
+        <div class="section-header" onclick="toggle('s10')">
+          <span class="section-num">10</span>
+          <div class="section-title-wrap">
+            <div class="section-title">Contact Us</div>
+            <div class="section-subtitle">we're reachable — reach out
+              anytime</div>
+          </div>
+          <svg class="chevron" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2"><path stroke-linecap="round"
+              stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+        </div>
+        <div class="section-body">
+          <p>
+            If you have any questions, concerns, or feedback about this Privacy
+            Policy or the App, please contact us at:
+          </p>
+          <a class="contact-card" href="mailto:Anasreddine645@gmail.com">
+            <div class="contact-avatar">AR</div>
+            <div class="contact-info">
+              <div class="name">Snipply Developer</div>
+              <div class="email">Anasreddine645@gmail.com</div>
+            </div>
+            <svg class="contact-arrow" width="18" height="18" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path
+                stroke-linecap="round" stroke-linejoin="round"
+                d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+          </a>
+          <p class="contact-footer-note">
+            We aim to respond to all inquiries within 48 hours. You may also
+            send feedback via the Google Play Store review section.
+          </p>
+        </div>
+      </div>
+
+      <!-- ── FOOTER ─────────────────────────────────────── -->
+      <footer>
+        <div class="footer-brand">Snipp<span>ly</span></div>
+        <div class="footer-meta">© 2026 Snipply — All rights reserved</div>
+      </footer>
+
+    </div><!-- /wrapper -->
+
+    <script>
+  function toggle(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  let allOpen = false;
+  function toggleAll() {
+    allOpen = !allOpen;
+    document.querySelectorAll('.section').forEach(s => {
+      if (allOpen) s.classList.add('open');
+      else s.classList.remove('open');
+    });
+    document.querySelector('.toggle-all-btn').innerHTML = allOpen
+      ? `<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg> Collapse all sections`
+      : `<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg> Expand all sections`;
+  }
+
+  // staggered entrance
+  const sections = document.querySelectorAll('.section');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = 1;
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  sections.forEach((s, i) => {
+    s.style.opacity = 0;
+    s.style.transform = 'translateY(16px)';
+    s.style.transition = `opacity 0.5s ease ${i * 0.06}s, transform 0.5s ease ${i * 0.06}s, border-color 0.3s`;
+    obs.observe(s);
+  });
+
+  // open first section by default
+  document.getElementById('s1').classList.add('open');
+</script>
+  </body>
+</html>
